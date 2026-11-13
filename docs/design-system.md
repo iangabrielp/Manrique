@@ -227,6 +227,16 @@ Reglas:
 - El contenido institucional es neutral y provisional; no incluye historia, cifras, certificaciones ni afirmaciones comerciales.
 - En ≤1024 px la cabecera se apila; en ≤768 px el bloque principal pasa a una columna y la lista de principios ocupa todo el ancho.
 
+### Temporada
+
+- Insertada después de Categorías, con `id="temporada"` como destino del enlace del Navbar.
+- Una pieza protagonista de ancho completo con Carnaval como categoría destacada, imagen de fondo y copy editorial sobre un degradado marrón.
+- Juguetes y Varios aparecen como apoyos secundarios en una banda horizontal con miniaturas, índices y hairlines; no repiten la retícula de tarjetas ni la lista vertical de Empresa.
+- No hay enlaces por categoría porque todavía no existen rutas propias; solo se ofrece “Ver categorías” hacia `#productos`.
+- Las tres imágenes están pendientes. El fallback usa fondos cálidos y monogramas, y las imágenes se ocultan con `is-hidden` si fallan.
+- El contenido es informativo: no incluye campañas, fechas, precios, promociones ni disponibilidad.
+- En ≤1024 px la cabecera se apila; en ≤768 px los apoyos pasan a una columna; en ≤640 px se reduce la altura de la pieza principal y se simplifica la cabecera de apoyos.
+
 ## 11. Accesibilidad
 
 - Mantener el skip link “Saltar al contenido” y el `id="contenido-principal"` en `main`.

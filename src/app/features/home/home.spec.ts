@@ -8,7 +8,7 @@ describe('Home', () => {
     }).compileComponents();
   });
 
-  it('should render the hero, company and product categories sections', () => {
+  it('should render the hero, company, product categories and seasonal sections', () => {
     const fixture = TestBed.createComponent(Home);
     fixture.detectChanges();
 
@@ -16,5 +16,6 @@ describe('Home', () => {
     expect(compiled.querySelector('app-hero')).not.toBeNull();
     expect(compiled.querySelector('#empresa')).not.toBeNull();
     expect(compiled.querySelector('#productos')).not.toBeNull();
+    expect(compiled.querySelector('#temporada')).not.toBeNull();
   });
 });

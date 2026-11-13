@@ -1,0 +1,83 @@
+<!-- Categorías estacionales confirmadas: Carnaval, Juguetes y Varios. -->
+<!-- Contenido informativo: no se incluyen campañas, fechas, precios ni promociones. -->
+<!-- Imágenes pendientes: /images/temporada/carnaval.webp, juguetes.webp y varios.webp -->
+
+<section class="seasonal" id="temporada" aria-labelledby="seasonal-title">
+  <div class="seasonal__container container">
+    <header class="seasonal__header">
+      <div class="seasonal__heading">
+        <span class="seasonal__eyebrow">Por temporada</span>
+        <h2 class="seasonal__title" id="seasonal-title">
+          Categorías que acompañan <em>cada momento</em> del año.
+        </h2>
+      </div>
+
+      <p class="seasonal__intro">
+        Carnaval, Juguetes y Varios: una selección de categorías estacionales dentro de la propuesta
+        de Importadora Manrique.
+      </p>
+    </header>
+
+    <article class="seasonal__feature">
+      <div class="seasonal__feature-frame">
+        <img
+          class="seasonal__feature-image"
+          [class.is-hidden]="failedImages().has(feature.id)"
+          [src]="feature.imageSrc"
+          [alt]="feature.imageAlt"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+          (error)="onImageError(feature.id)"
+        />
+
+        <span class="seasonal__feature-monogram" aria-hidden="true">{{ feature.monogram }}</span>
+        <span class="seasonal__feature-badge">Categoría destacada</span>
+        <span class="seasonal__feature-label" aria-hidden="true">Temporada</span>
+
+        <div class="seasonal__feature-copy">
+          <span class="seasonal__feature-index">{{ feature.index }} / Por temporada</span>
+          <h3 class="seasonal__feature-title">{{ feature.name }}</h3>
+          <p class="seasonal__feature-text">{{ featureText }}</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="seasonal__supporting">
+      <div class="seasonal__supporting-header">
+        <span class="seasonal__supporting-label">02 / Otras categorías</span>
+        <a class="seasonal__link" href="#productos">Ver categorías</a>
+      </div>
+
+      <ul class="seasonal__list" role="list">
+        @for (category of supportingCategories; track category.id) {
+          <li class="seasonal__item">
+            <div class="seasonal__item-media">
+              <span class="seasonal__item-monogram" aria-hidden="true">{{
+                category.monogram
+              }}</span>
+
+              <img
+                class="seasonal__item-image"
+                [class.is-hidden]="failedImages().has(category.id)"
+                [src]="category.imageSrc"
+                [alt]="category.imageAlt"
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                (error)="onImageError(category.id)"
+              />
+            </div>
+
+            <div class="seasonal__item-copy">
+              <span class="seasonal__item-index">{{ category.index }} / Categoría estacional</span>
+              <h3 class="seasonal__item-title">{{ category.name }}</h3>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
