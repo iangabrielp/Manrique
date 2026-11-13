@@ -24,25 +24,27 @@
               [attr.aria-label]="'Explorar categoría: ' + category.name"
             >
               <div class="category-card__media">
-                <span class="category-card__monogram" aria-hidden="true">{{
-                  category.monogram
-                }}</span>
+                <div class="category-card__frame">
+                  <span class="category-card__monogram" aria-hidden="true">{{
+                    category.monogram
+                  }}</span>
 
-                <img
-                  class="category-card__image"
-                  [class.is-hidden]="failedImages().has(category.id)"
-                  [src]="category.imageSrc"
-                  [alt]="category.imageAlt"
-                  width="640"
-                  height="800"
-                  loading="lazy"
-                  decoding="async"
-                  (error)="onImageError(category.id)"
-                />
+                  <img
+                    class="category-card__image"
+                    [class.is-hidden]="failedImages().has(category.id)"
+                    [src]="category.imageSrc"
+                    [alt]="category.imageAlt"
+                    width="640"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    (error)="onImageError(category.id)"
+                  />
 
-                <span class="category-card__index" aria-hidden="true">{{
-                  formatIndex(index)
-                }}</span>
+                  <span class="category-card__index" aria-hidden="true">{{
+                    formatIndex(index)
+                  }}</span>
+                </div>
               </div>
 
               <div class="category-card__body">

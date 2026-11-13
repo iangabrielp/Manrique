@@ -24,17 +24,18 @@
       }
     </nav>
 
-    <a class="navbar__contact" href="#contacto" (click)="closeMenu()">
-      Contáctanos
-      <span aria-hidden="true">↗</span>
+    <a class="navbar__contact btn btn--outline btn--compact" href="#contacto" (click)="closeMenu()">
+      <span>Contáctanos</span>
+      <span class="btn__icon" aria-hidden="true">↗</span>
     </a>
 
     <button
       class="navbar__menu-button"
+      [class.navbar__menu-button--open]="menuOpen()"
       type="button"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="mobile-navigation"
-      aria-label="Alternar menú de navegación"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
       (click)="toggleMenu()"
     >
       <span></span>

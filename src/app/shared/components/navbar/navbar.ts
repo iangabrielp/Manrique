@@ -6,6 +6,9 @@ import { Component, signal } from '@angular/core';
   imports: [],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
+  host: {
+    '(document:keydown.escape)': 'closeMenu()',
+  },
 })
 export class Navbar {
   protected readonly menuOpen = signal(false);
