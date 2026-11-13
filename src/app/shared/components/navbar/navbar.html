@@ -1,0 +1,45 @@
+<header class="navbar">
+  <div class="navbar__container container">
+    <a
+      class="navbar__brand"
+      href="#inicio"
+      aria-label="Importadora Manrique - Inicio"
+      (click)="closeMenu()"
+    >
+      <span class="navbar__brand-name">IMPORTADORA</span>
+      <span class="navbar__brand-divider"></span>
+      <span class="navbar__brand-subtitle">MANRIQUE</span>
+    </a>
+
+    <nav
+      id="mobile-navigation"
+      class="navbar__navigation"
+      [class.navbar__navigation--open]="menuOpen()"
+      aria-label="Navegación principal"
+    >
+      @for (item of navigationItems; track item.href) {
+        <a class="navbar__link" [href]="item.href" (click)="closeMenu()">
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <a class="navbar__contact" href="#contacto" (click)="closeMenu()">
+      Contáctanos
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <button
+      class="navbar__menu-button"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-navigation"
+      aria-label="Alternar menú de navegación"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

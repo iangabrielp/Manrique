@@ -1,0 +1,63 @@
+<section class="categories" id="productos" aria-labelledby="categories-title">
+  <div class="categories__container container">
+    <header class="categories__header">
+      <div>
+        <span class="categories__eyebrow">Nuestras categorías</span>
+        <h2 class="categories__title" id="categories-title">
+          Explora nuestras
+          <em>líneas de productos</em>
+        </h2>
+      </div>
+
+      <p class="categories__description">
+        Un recorrido por nuestra variedad de productos de belleza, cuidado personal y accesorios.
+      </p>
+    </header>
+
+    <ul class="categories__grid" role="list">
+      @for (category of categories; track category.id; let index = $index) {
+        <li class="categories__item">
+          <article class="category-card">
+            <a
+              class="category-card__link"
+              [href]="category.href"
+              [attr.aria-label]="'Explorar categoría: ' + category.name"
+            >
+              <div class="category-card__media">
+                <span class="category-card__monogram" aria-hidden="true">{{
+                  category.monogram
+                }}</span>
+
+                <img
+                  class="category-card__image"
+                  [class.is-hidden]="failedImages().has(category.id)"
+                  [src]="category.imageSrc"
+                  [alt]="category.imageAlt"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="onImageError(category.id)"
+                />
+
+                <span class="category-card__index" aria-hidden="true">{{
+                  formatIndex(index)
+                }}</span>
+              </div>
+
+              <div class="category-card__body">
+                <h3 class="category-card__title">{{ category.name }}</h3>
+                <p class="category-card__text">{{ category.description }}</p>
+
+                <span class="category-card__action">
+                  Explorar categoría
+                  <span class="category-card__arrow" aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </a>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
