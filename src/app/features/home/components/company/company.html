@@ -1,0 +1,84 @@
+<!-- Contenido provisional: sustituir los textos de company.data.ts cuando la empresa apruebe el contenido institucional. -->
+<!-- Imagen pendiente: /images/empresa/empresa-institucional.webp -->
+
+<section class="company" id="empresa" aria-labelledby="company-title">
+  <div class="company__container container">
+    <header class="company__header">
+      <div class="company__heading">
+        <span class="company__eyebrow">La empresa</span>
+        <h2 class="company__title" id="company-title">
+          Identidad, <em>propósito</em> y proyección.
+        </h2>
+      </div>
+
+      <div class="company__intro-block">
+        <p class="company__intro">
+          Un espacio para presentar la identidad, el enfoque institucional y la proyección de
+          Importadora Manrique.
+        </p>
+        <p class="company__note">Contenido institucional pendiente de aprobación.</p>
+      </div>
+    </header>
+
+    <div class="company__story">
+      <figure class="company__visual">
+        <div class="company__visual-frame">
+          <div class="company__visual-media">
+            <img
+              class="company__visual-image"
+              [class.is-hidden]="imageFailed()"
+              [src]="imageSrc"
+              [alt]="imageAlt"
+              width="1200"
+              height="960"
+              loading="lazy"
+              decoding="async"
+              (error)="onImageError()"
+            />
+
+            <span class="company__visual-monogram" aria-hidden="true">M</span>
+            <span class="company__visual-label" aria-hidden="true">IMPORTADORA MANRIQUE</span>
+            <span class="company__visual-badge">Espacio institucional</span>
+          </div>
+        </div>
+
+        <figcaption class="company__visual-caption">
+          <span>Importadora Manrique</span>
+          <span>Una identidad por presentar.</span>
+        </figcaption>
+      </figure>
+
+      <div class="company__profile">
+        <span class="company__index">01 / Perfil institucional</span>
+        <h3 class="company__profile-title">Quiénes somos</h3>
+        <p class="company__profile-text">
+          Importadora Manrique reúne productos de belleza, cuidado personal y accesorios. La
+          presentación institucional de la empresa se incorporará en este espacio con la información
+          validada por el negocio.
+        </p>
+
+        <a class="company__link" href="#productos">Explorar categorías</a>
+      </div>
+    </div>
+
+    <div class="company__pillars">
+      <div class="company__pillars-heading">
+        <span class="company__pillars-label">02 / Principios institucionales</span>
+        <h3 class="company__pillars-title">Misión, visión y objetivos</h3>
+      </div>
+
+      <ol class="company__pillar-list" role="list">
+        @for (pillar of pillars; track pillar.id) {
+          <li class="company__pillar">
+            <span class="company__pillar-index" aria-hidden="true">{{ pillar.index }}</span>
+
+            <div class="company__pillar-copy">
+              <h4 class="company__pillar-title">{{ pillar.title }}</h4>
+              <p class="company__pillar-text">{{ pillar.body }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

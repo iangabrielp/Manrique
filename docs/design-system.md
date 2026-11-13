@@ -217,6 +217,16 @@ Reglas:
 - Hover: elevación de 3 px, borde más definido, zoom de imagen y desplazamiento de flecha.
 - Imágenes con `loading="lazy"`, `decoding="async"` y fallback por `error`.
 
+### Empresa
+
+- Insertada entre el Hero y las categorías, con `id="empresa"` como destino del enlace del Navbar.
+- Cabecera editorial asimétrica: titular a la izquierda e introducción con nota de contenido pendiente a la derecha.
+- Bloque principal 6.4 / 5.6: pieza visual con doble marco a la izquierda y presentación “Quiénes somos” a la derecha.
+- La pieza visual conserva un fallback cálido con monograma, etiqueta vertical y caption; la imagen definitiva está pendiente.
+- Misión, visión y objetivos se presentan como una lista editorial con índices y hairlines, no como tarjetas.
+- El contenido institucional es neutral y provisional; no incluye historia, cifras, certificaciones ni afirmaciones comerciales.
+- En ≤1024 px la cabecera se apila; en ≤768 px el bloque principal pasa a una columna y la lista de principios ocupa todo el ancho.
+
 ## 11. Accesibilidad
 
 - Mantener el skip link “Saltar al contenido” y el `id="contenido-principal"` en `main`.

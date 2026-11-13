@@ -8,12 +8,13 @@ describe('Home', () => {
     }).compileComponents();
   });
 
-  it('should render the hero and the product categories sections', () => {
+  it('should render the hero, company and product categories sections', () => {
     const fixture = TestBed.createComponent(Home);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-hero')).not.toBeNull();
+    expect(compiled.querySelector('#empresa')).not.toBeNull();
     expect(compiled.querySelector('#productos')).not.toBeNull();
   });
 });
