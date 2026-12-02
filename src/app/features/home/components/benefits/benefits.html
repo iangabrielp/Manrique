@@ -1,0 +1,28 @@
+﻿<section class="benefits" aria-label="Beneficios de Importadora Manrique">
+  <div class="benefits__container container">
+    <ul class="benefits__grid" role="list">
+      @for (item of benefits; track item.id) {
+        <li class="benefits__item">
+          <span class="benefits__icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              @for (path of item.iconPaths; track path) {
+                <path [attr.d]="path" />
+              }
+            </svg>
+          </span>
+          <div class="benefits__copy">
+            <h2 class="benefits__title">{{ item.title }}</h2>
+            <p class="benefits__text">{{ item.description }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

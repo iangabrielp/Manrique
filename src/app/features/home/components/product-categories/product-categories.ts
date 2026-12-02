@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Reveal } from '../../../../shared/directives/reveal.directive';
 import { PRODUCT_CATEGORIES, type ProductCategory } from './product-categories.data';
 
 @Component({
   selector: 'app-product-categories',
   standalone: true,
-  imports: [],
+  imports: [RouterLink, Reveal],
   templateUrl: './product-categories.html',
   styleUrl: './product-categories.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,9 +17,5 @@ export class ProductCategories {
 
   protected onImageError(categoryId: string): void {
     this.failedImages.update((current) => new Set(current).add(categoryId));
-  }
-
-  protected formatIndex(index: number): string {
-    return String(index + 1).padStart(2, '0');
   }
 }

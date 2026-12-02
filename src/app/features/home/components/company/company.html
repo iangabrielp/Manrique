@@ -1,84 +1,97 @@
-<!-- Contenido provisional: sustituir los textos de company.data.ts cuando la empresa apruebe el contenido institucional. -->
-<!-- Imagen pendiente: /images/empresa/empresa-institucional.webp -->
+﻿<section class="company-page" aria-labelledby="company-page-title">
+  <header class="company-hero">
+    <div class="company-hero__container container">
+      <div class="company-hero__copy">
+        <span class="company-hero__eyebrow">{{ intro.eyebrow }}</span>
+        <h1 class="company-hero__title" id="company-page-title">{{ intro.title }}</h1>
+        <p class="company-hero__lead">{{ intro.lead }}</p>
+      </div>
+    </div>
+  </header>
 
-<section class="company" id="empresa" aria-labelledby="company-title">
-  <div class="company__container container">
-    <header class="company__header">
-      <div class="company__heading">
-        <span class="company__eyebrow">La empresa</span>
-        <h2 class="company__title" id="company-title">
-          Identidad, <em>propósito</em> y proyección.
-        </h2>
+  <section class="company-about" aria-labelledby="about-title">
+    <div class="company-about__container container">
+      <div class="company-about__content">
+        <span class="company-about__index">{{ about.index }}</span>
+        <h2 class="company-about__title" id="about-title">{{ about.title }}</h2>
+        @for (paragraph of about.paragraphs; track $index) {
+          <p class="company-about__text">{{ paragraph }}</p>
+        }
+        <p class="company-about__pending" role="note">{{ about.pendingValidationNote }}</p>
       </div>
 
-      <div class="company__intro-block">
-        <p class="company__intro">
-          Un espacio para presentar la identidad, el enfoque institucional y la proyección de
-          Importadora Manrique.
-        </p>
-        <p class="company__note">Contenido institucional pendiente de aprobación.</p>
-      </div>
-    </header>
-
-    <div class="company__story">
-      <figure class="company__visual">
-        <div class="company__visual-frame">
-          <div class="company__visual-media">
+      <figure class="company-about__visual">
+        <div class="company-about__frame">
+          <div class="company-about__media">
             <img
-              class="company__visual-image"
+              class="company-about__image"
               [class.is-hidden]="imageFailed()"
               [src]="imageSrc"
               [alt]="imageAlt"
               width="1200"
-              height="960"
+              height="1500"
               loading="lazy"
               decoding="async"
               (error)="onImageError()"
             />
-
-            <span class="company__visual-monogram" aria-hidden="true">M</span>
-            <span class="company__visual-label" aria-hidden="true">IMPORTADORA MANRIQUE</span>
-            <span class="company__visual-badge">Espacio institucional</span>
+            <span class="company-about__monogram" aria-hidden="true">M</span>
+            <span class="company-about__badge">Fotografía institucional pendiente</span>
           </div>
         </div>
-
-        <figcaption class="company__visual-caption">
-          <span>Importadora Manrique</span>
-          <span>Una identidad por presentar.</span>
-        </figcaption>
+        <figcaption class="company-about__caption">Espacio preparado para fotografía institucional definitiva.</figcaption>
       </figure>
+    </div>
+  </section>
 
-      <div class="company__profile">
-        <span class="company__index">01 / Perfil institucional</span>
-        <h3 class="company__profile-title">Quiénes somos</h3>
-        <p class="company__profile-text">
-          Importadora Manrique reúne productos de belleza, cuidado personal y accesorios. La
-          presentación institucional de la empresa se incorporará en este espacio con la información
-          validada por el negocio.
-        </p>
-
-        <a class="company__link" href="#productos">Explorar categorías</a>
+  <section class="company-purpose" aria-labelledby="purpose-title">
+    <div class="company-purpose__container container">
+      <header class="company-purpose__header">
+        <span class="company-purpose__eyebrow">Propósito</span>
+        <h2 class="company-purpose__title" id="purpose-title">Misión y visión</h2>
+      </header>
+      <div class="company-purpose__grid">
+        <article class="purpose-card purpose-card--mission">
+          <span class="purpose-card__index">{{ mission.index }}</span>
+          <h3 class="purpose-card__label">{{ mission.label }}</h3>
+          <p class="purpose-card__text">{{ mission.text }}</p>
+        </article>
+        <article class="purpose-card purpose-card--vision">
+          <span class="purpose-card__index">{{ vision.index }}</span>
+          <h3 class="purpose-card__label">{{ vision.label }}</h3>
+          <p class="purpose-card__text">{{ vision.text }}</p>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div class="company__pillars">
-      <div class="company__pillars-heading">
-        <span class="company__pillars-label">02 / Principios institucionales</span>
-        <h3 class="company__pillars-title">Misión, visión y objetivos</h3>
+  <section class="company-objectives" aria-labelledby="objectives-title">
+    <div class="company-objectives__container container">
+      <div class="company-objectives__intro">
+        <span class="company-objectives__eyebrow">04 / Objetivos</span>
+        <h2 class="company-objectives__title" id="objectives-title">Nuestro compromiso con el mercado</h2>
+        <p class="company-objectives__lead">Principios de trabajo que orientan nuestra gestión y relación con clientes y distribuidores.</p>
       </div>
-
-      <ol class="company__pillar-list" role="list">
-        @for (pillar of pillars; track pillar.id) {
-          <li class="company__pillar">
-            <span class="company__pillar-index" aria-hidden="true">{{ pillar.index }}</span>
-
-            <div class="company__pillar-copy">
-              <h4 class="company__pillar-title">{{ pillar.title }}</h4>
-              <p class="company__pillar-text">{{ pillar.body }}</p>
-            </div>
+      <ol class="company-objectives__list" role="list">
+        @for (objective of objectives; track $index) {
+          <li class="company-objectives__item">
+            <span class="company-objectives__num" aria-hidden="true">0{{ $index + 1 }}</span>
+            <p class="company-objectives__text">{{ objective.text }}</p>
           </li>
         }
       </ol>
     </div>
-  </div>
+  </section>
+
+  <section class="company-cta" aria-labelledby="company-cta-title">
+    <div class="company-cta__container container">
+      <div class="company-cta__inner">
+        <h2 class="company-cta__title" id="company-cta-title">Conoce nuestra selección de <em>productos</em></h2>
+        <p class="company-cta__text">Explora nuestro catálogo y encuentra opciones en belleza, cosmética, bisutería y más.</p>
+        <a class="btn btn--primary company-cta__button" routerLink="/productos">
+          <span>Ver productos</span>
+          <span class="btn__icon" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </section>

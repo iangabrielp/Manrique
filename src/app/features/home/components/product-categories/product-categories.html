@@ -1,60 +1,42 @@
-<section class="categories" id="productos" aria-labelledby="categories-title">
+﻿<section class="categories" id="productos" aria-labelledby="categories-title">
   <div class="categories__container container">
-    <header class="categories__header">
-      <div>
-        <span class="categories__eyebrow">Nuestras categorías</span>
-        <h2 class="categories__title" id="categories-title">
-          Explora nuestras
-          <em>líneas de productos</em>
-        </h2>
-      </div>
-
-      <p class="categories__description">
-        Un recorrido por nuestra variedad de productos de belleza, cuidado personal y accesorios.
-      </p>
+    <header class="categories__header" appReveal>
+      <span class="categories__eyebrow">
+        <span class="categories__eyebrow-mark" aria-hidden="true"></span>
+        <span class="categories__eyebrow-text">Nuestras Categorías</span>
+        <span class="categories__eyebrow-mark" aria-hidden="true"></span>
+      </span>
+      <h2 class="categories__title" id="categories-title">Descubre todo lo que tenemos para ti</h2>
     </header>
 
     <ul class="categories__grid" role="list">
-      @for (category of categories; track category.id; let index = $index) {
-        <li class="categories__item">
+      @for (category of categories; track category.id) {
+        <li class="categories__item" appReveal>
           <article class="category-card">
             <a
               class="category-card__link"
-              [href]="category.href"
-              [attr.aria-label]="'Explorar categoría: ' + category.name"
+              [routerLink]="category.route"
+              [queryParams]="category.categoryId ? { categoria: category.categoryId } : null"
+              [attr.aria-label]="'Ver productos de ' + category.name"
             >
               <div class="category-card__media">
                 <div class="category-card__frame">
-                  <span class="category-card__monogram" aria-hidden="true">{{
-                    category.monogram
-                  }}</span>
-
                   <img
                     class="category-card__image"
                     [class.is-hidden]="failedImages().has(category.id)"
                     [src]="category.imageSrc"
                     [alt]="category.imageAlt"
                     width="640"
-                    height="800"
+                    height="480"
                     loading="lazy"
                     decoding="async"
                     (error)="onImageError(category.id)"
                   />
-
-                  <span class="category-card__index" aria-hidden="true">{{
-                    formatIndex(index)
-                  }}</span>
                 </div>
               </div>
-
               <div class="category-card__body">
                 <h3 class="category-card__title">{{ category.name }}</h3>
-                <p class="category-card__text">{{ category.description }}</p>
-
-                <span class="category-card__action">
-                  Explorar categoría
-                  <span class="category-card__arrow" aria-hidden="true">↗</span>
-                </span>
+                <span class="category-card__cue" aria-hidden="true">→</span>
               </div>
             </a>
           </article>

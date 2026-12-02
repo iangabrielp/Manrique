@@ -2,34 +2,42 @@
   <div class="navbar__container container">
     <a
       class="navbar__brand"
-      href="#inicio"
+      routerLink="/"
+      fragment="inicio"
       aria-label="Importadora Manrique - Inicio"
       (click)="closeMenu()"
     >
-      <span class="navbar__brand-name">IMPORTADORA</span>
-      <span class="navbar__brand-divider"></span>
-      <span class="navbar__brand-subtitle">MANRIQUE</span>
+      <svg class="navbar__brand-mark" viewBox="0 0 52 38" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M17 1h2v1h-2z M33 1h1v1h-1z M17 2h2v1h-2z M33 2h2v1h-2z M16 3h4v1h-4z M32 3h3v1h-3z M16 4h4v1h-4z M32 4h4v1h-4z M15 5h5v1h-5z M31 5h5v1h-5z M15 6h6v1h-6z M31 6h6v1h-6z M14 7h7v1h-7z M30 7h7v1h-7z M14 8h8v1h-8z M30 8h8v1h-8z M13 9h9v1h-9z M29 9h9v1h-9z M13 10h10v1h-10z M29 10h10v1h-10z M12 11h11v1h-11z M28 11h11v1h-11z M12 12h12v1h-12z M28 12h12v1h-12z M11 13h6v1h-6z M18 13h6v1h-6z M27 13h6v1h-6z M34 13h6v1h-6z M11 14h6v1h-6z M19 14h6v1h-6z M27 14h6v1h-6z M35 14h6v1h-6z M10 15h6v1h-6z M19 15h6v1h-6z M26 15h6v1h-6z M35 15h6v1h-6z M10 16h6v1h-6z M20 16h12v1h-12z M36 16h6v1h-6z M9 17h7v1h-7z M20 17h11v1h-11z M36 17h6v1h-6z M9 18h6v1h-6z M21 18h10v1h-10z M37 18h6v1h-6z M9 19h6v1h-6z M21 19h9v1h-9z M37 19h6v1h-6z M8 20h6v1h-6z M22 20h8v1h-8z M37 20h7v1h-7z M8 21h6v1h-6z M22 21h7v1h-7z M38 21h6v1h-6z M7 22h6v1h-6z M23 22h6v1h-6z M38 22h7v1h-7z M7 23h6v1h-6z M22 23h7v1h-7z M39 23h6v1h-6z M6 24h6v1h-6z M22 24h8v1h-8z M39 24h6v1h-6z M6 25h6v1h-6z M21 25h9v1h-9z M40 25h6v1h-6z M5 26h6v1h-6z M21 26h10v1h-10z M40 26h6v1h-6z M5 27h6v1h-6z M20 27h11v1h-11z M41 27h6v1h-6z M4 28h6v1h-6z M20 28h12v1h-12z M41 28h6v1h-6z M4 29h6v1h-6z M19 29h13v1h-13z M42 29h6v1h-6z M3 30h6v1h-6z M19 30h6v1h-6z M27 30h6v1h-6z M42 30h6v1h-6z M3 31h6v1h-6z M19 31h6v1h-6z M27 31h6v1h-6z M43 31h6v1h-6z M2 32h6v1h-6z M18 32h16v1h-16z M43 32h6v1h-6z M2 33h6v1h-6z M18 33h16v1h-16z M44 33h6v1h-6z M1 34h6v1h-6z M17 34h17v1h-17z M44 34h6v1h-6z M1 35h6v1h-6z M17 35h18v1h-18z M45 35h6v1h-6z M0 36h6v1h-6z M16 36h19v1h-19z M45 36h6v1h-6z M17 37h12v1h-12z"
+        />
+      </svg>
+      <span class="navbar__brand-text">
+        <span class="navbar__brand-name">IMPORTADORA</span>
+        <span class="navbar__brand-subtitle">MANRIQUE</span>
+      </span>
     </a>
 
-    <nav
-      id="mobile-navigation"
-      class="navbar__navigation"
-      [class.navbar__navigation--open]="menuOpen()"
-      aria-label="Navegación principal"
+    <a
+      class="navbar__whatsapp"
+      [href]="whatsappUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.aria-label]="whatsappAriaLabel"
+      (click)="closeMenu()"
     >
-      @for (item of navigationItems; track item.href) {
-        <a class="navbar__link" [href]="item.href" (click)="closeMenu()">
-          {{ item.label }}
-        </a>
-      }
-    </nav>
-
-    <a class="navbar__contact btn btn--outline btn--compact" href="#contacto" (click)="closeMenu()">
-      <span>Contáctanos</span>
-      <span class="btn__icon" aria-hidden="true">↗</span>
+      <svg class="navbar__whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M19.05 4.94A9.86 9.86 0 0 0 12.03 2C6.58 2 2.14 6.44 2.14 11.9c0 1.74.45 3.45 1.32 4.95L2 22l5.3-1.39a9.86 9.86 0 0 0 4.73 1.2h.01c5.45 0 9.89-4.44 9.89-9.9 0-2.64-1.03-5.13-2.88-6.97ZM12.04 20.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.14.82.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.53 3.69-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.41a8.17 8.17 0 0 1 2.41 5.81c0 4.54-3.69 8.25-8.2 8.25Zm4.51-6.16c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.12-.55.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.04 0 1.21.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.71.58.25 1.04.4 1.39.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.47-.28Z"
+        />
+      </svg>
+      <span>WhatsApp</span>
     </a>
 
     <button
+      #menuButton
       class="navbar__menu-button"
       [class.navbar__menu-button--open]="menuOpen()"
       type="button"
@@ -42,5 +50,35 @@
       <span></span>
       <span></span>
     </button>
+
+    <nav
+      id="mobile-navigation"
+      class="navbar__navigation"
+      [class.navbar__navigation--open]="menuOpen()"
+      aria-label="Navegación principal"
+      (keydown)="onMenuKeydown($event)"
+    >
+      @for (item of navigationItems; track item.label) {
+        @if (item.available && item.route) {
+          <a
+            #navLink
+            class="navbar__link"
+            [routerLink]="item.route"
+            routerLinkActive="navbar__link--active"
+            [routerLinkActiveOptions]="item.label === 'Inicio' ? { exact: true } : { exact: false }"
+            (click)="closeMenu()"
+            >{{ item.label }}</a
+          >
+        } @else if (item.available) {
+          <a #navLink class="navbar__link" [href]="item.href!" (click)="closeMenu()">{{
+            item.label
+          }}</a>
+        } @else {
+          <span class="navbar__link navbar__link--disabled" aria-disabled="true">{{
+            item.label
+          }}</span>
+        }
+      }
+    </nav>
   </div>
 </header>

@@ -1,0 +1,223 @@
+﻿<section class="contact-page" aria-labelledby="contact-page-title">
+  <header class="contact-hero">
+    <div class="contact-hero__container container">
+      <span class="contact-hero__eyebrow">Contacto</span>
+      <h1 class="contact-hero__title" id="contact-page-title">Estamos para <em>atenderte</em></h1>
+      <p class="contact-hero__lead">
+        Escríbenos o visítanos en nuestras ubicaciones. Con gusto te orientamos sobre nuestros
+        productos y te ayudamos con tu consulta.
+      </p>
+    </div>
+  </header>
+
+  <div class="contact-main">
+    <div class="contact-main__container container">
+      <div class="contact-form-panel">
+        <div class="contact-form-panel__header">
+          <h2 class="contact-form-panel__title">Envíanos un mensaje</h2>
+          <p class="contact-form-panel__note" id="contact-form-note">
+            Completa el formulario y te redirigiremos a WhatsApp para confirmar el envío. * Campos obligatorios.
+          </p>
+        </div>
+
+        <form
+          class="contact-form"
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          (input)="clearStatus()"
+          aria-describedby="contact-form-note"
+          novalidate
+        >
+          <div class="contact-form__fields">
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-name">
+                Nombre completo <span class="contact-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="contact-form__input"
+                id="contact-name"
+                type="text"
+                formControlName="name"
+                autocomplete="name"
+                maxlength="80"
+                required
+                [attr.aria-invalid]="isInvalid('name') ? 'true' : null"
+                [attr.aria-describedby]="showError('name') ? 'contact-name-error' : null"
+              />
+              @if (showError('name')) {
+                <p class="contact-form__error" id="contact-name-error" role="alert">Escribe tu nombre completo.</p>
+              }
+            </div>
+
+            <div class="contact-form__field">
+              <label class="contact-form__label" for="contact-phone">
+                Teléfono <span class="contact-form__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="contact-form__input"
+                id="contact-phone"
+                type="tel"
+                formControlName="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="24"
+                required
+                [attr.aria-invalid]="isInvalid('phone') ? 'true' : null"
+                [attr.aria-describedby]="showError('phone') ? 'contact-phone-error' : null"
+              />
+              @if (showError('phone')) {
+                <p class="contact-form__error" id="contact-phone-error" role="alert">
+                  @if (contactForm.controls.phone.hasError('required')) { Escribe tu teléfono. } @else { Incluye un teléfono válido de 7 a 15 dígitos. }
+                </p>
+              }
+            </div>
+
+            <div class="contact-form__field contact-form__field--wide">
+              <label class="contact-form__label" for="contact-email">
+                Correo electrónico <span class="contact-form__optional">(opcional)</span>
+              </label>
+              <input
+                class="contact-form__input"
+                id="contact-email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                maxlength="120"
+                [attr.aria-invalid]="isInvalid('email') ? 'true' : null"
+                [attr.aria-describedby]="showError('email') ? 'contact-email-error' : null"
+              />
+              @if (showError('email')) {
+                <p class="contact-form__error" id="contact-email-error" role="alert">Escribe un correo válido o deja este campo vacío.</p>
+              }
+            </div>
+
+            <div class="contact-form__field contact-form__field--wide">
+              <label class="contact-form__label" for="contact-message">
+                Mensaje <span class="contact-form__required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                class="contact-form__textarea"
+                id="contact-message"
+                formControlName="message"
+                rows="5"
+                maxlength="1000"
+                required
+                [attr.aria-invalid]="isInvalid('message') ? 'true' : null"
+                [attr.aria-describedby]="showError('message') ? 'contact-message-error' : null"
+              ></textarea>
+              @if (showError('message')) {
+                <p class="contact-form__error" id="contact-message-error" role="alert">Cuéntanos brevemente en qué podemos ayudarte.</p>
+              }
+            </div>
+          </div>
+
+          <div class="contact-form__actions">
+            <button class="btn btn--primary contact-form__submit" type="submit" [disabled]="isSubmitting()">
+              <span>{{ isSubmitting() ? 'Preparando mensaje…' : 'Continuar en WhatsApp' }}</span>
+              <span class="btn__icon" aria-hidden="true">→</span>
+            </button>
+            <p class="contact-form__hint">Se abrirá WhatsApp con tu mensaje precargado. Debes confirmar y enviar el mensaje desde WhatsApp. No se envía nada automáticamente desde esta página.</p>
+          </div>
+
+          <p class="contact-form__status" role="status" aria-live="polite">
+            @if (status() === 'prepared') { Mensaje preparado. Confirma el envío dentro de WhatsApp. }
+            @else if (status() === 'invalid') { Revisa los campos marcados para continuar. }
+          </p>
+        </form>
+      </div>
+
+      <aside class="contact-direct">
+        <h2 class="contact-direct__title">WhatsApp directo</h2>
+        <p class="contact-direct__text">Si prefieres, puedes escribirnos directamente sin completar el formulario.</p>
+        <a class="btn btn--outline contact-direct__button" [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
+          <span>Escribir por WhatsApp</span>
+          <span class="btn__icon" aria-hidden="true">→</span>
+        </a>
+        <p class="contact-direct__number">{{ whatsappDisplayNumber }}</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="contact-locations" aria-labelledby="locations-title">
+    <div class="contact-locations__container container">
+      <header class="contact-locations__header">
+        <span class="contact-locations__label">Nuestras ubicaciones</span>
+        <h2 class="contact-locations__title" id="locations-title">Matriz, Sucursal y Fábrica</h2>
+        <p class="contact-locations__note">Datos de contacto y horarios referenciales según información anterior. Pendientes de confirmación del cliente.</p>
+      </header>
+
+      <div class="contact-locations__grid" role="list">
+        @for (location of locations; track location.id) {
+          <article class="location-card" role="listitem">
+            <h3 class="location-card__name">{{ location.name }}</h3>
+            <dl class="location-card__list">
+              <div class="location-card__item">
+                <dt>Dirección</dt>
+                <dd>{{ location.address }}</dd>
+              </div>
+              <div class="location-card__item">
+                <dt>Teléfonos</dt>
+                <dd>
+                  @for (phone of location.phones; track phone; let last = $last) {
+                    <span>{{ phone }}</span>@if (!last) {<span>, </span>}
+                  }
+                </dd>
+              </div>
+              <div class="location-card__item">
+                <dt>Correo</dt>
+                <dd><a class="location-card__link" [href]="'mailto:' + location.email">{{ location.email }}</a></dd>
+              </div>
+              <div class="location-card__item">
+                <dt>Horario</dt>
+                <dd>
+                  <span>{{ location.schedule }}</span>
+                  <small class="location-card__pending">{{ location.scheduleNote }}</small>
+                </dd>
+              </div>
+            </dl>
+            <a class="location-card__map-link" [href]="location.mapsQueryUrl" target="_blank" rel="noopener noreferrer">
+              Ver en Google Maps <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-map" aria-labelledby="map-title">
+    <div class="contact-map__container container">
+      <header class="contact-map__header">
+        <h2 class="contact-map__title" id="map-title">Encuéntranos en el mapa</h2>
+      </header>
+
+      @if (mapEmbedUrl) {
+        <div class="contact-map__frame">
+          <iframe
+            class="contact-map__iframe"
+            [src]="mapEmbedUrl"
+            [title]="mapConfig.title"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      } @else {
+        <div class="contact-map__pending" role="status">
+          <div class="contact-map__pending-inner">
+            <span class="contact-map__pending-badge">Mapa en preparación</span>
+            <p class="contact-map__pending-text">{{ mapConfig.pendingIntegrationNote }}</p>
+            <ul class="contact-map__pending-list" role="list">
+              @for (location of locations; track location.id) {
+                <li>
+                  <strong>{{ location.name }}:</strong> {{ location.address }}
+                  — <a [href]="location.mapsQueryUrl" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+                </li>
+              }
+            </ul>
+            <p class="contact-map__pending-hint">Configuración pendiente: URL de inserción (iframe src) del mapa personalizado de Google My Maps con los tres marcadores (Matriz, Sucursal y Fábrica).</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</section>

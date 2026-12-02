@@ -1,0 +1,68 @@
+﻿<section class="showcase" id="destacados" aria-labelledby="showcase-title">
+  <div class="showcase__container container">
+    <header class="showcase__header" appReveal>
+      <div>
+        <span class="showcase__eyebrow">
+          <span class="showcase__eyebrow-mark" aria-hidden="true"></span>
+          Selección destacada
+        </span>
+        <h2 class="showcase__title" id="showcase-title">
+          Productos reales, <em>listos para consultar</em>.
+        </h2>
+      </div>
+      <p class="showcase__intro">
+        Una muestra de distintas líneas de nuestro catálogo, con fotografías reales. Consulta cada
+        producto por WhatsApp.
+      </p>
+    </header>
+
+    <ul class="showcase__grid" role="list">
+      @for (product of products; track product.code) {
+        <li class="showcase__item" appReveal>
+          <article class="showcase-card">
+            <a
+              class="showcase-card__link"
+              [routerLink]="['/productos']"
+              [queryParams]="{ categoria: product.product.categoryId }"
+              [attr.aria-label]="'Ver productos de ' + product.categoryLabel + ' en el catálogo'"
+            >
+              <div class="showcase-card__media">
+                <img
+                  class="showcase-card__image"
+                  [class.is-hidden]="failedImages().has(product.code)"
+                  [src]="product.imageSrc"
+                  [alt]="product.imageAlt"
+                  width="600"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="onImageError(product.code)"
+                />
+              </div>
+              <div class="showcase-card__body">
+                <h3 class="showcase-card__title">{{ product.categoryLabel }}</h3>
+                <span class="showcase-card__cue" aria-hidden="true">→</span>
+              </div>
+            </a>
+            <a
+              class="showcase-card__whatsapp"
+              [href]="whatsappHref(product)"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Consultar por WhatsApp sobre un producto de ' + product.categoryLabel"
+            >
+              <span class="showcase-card__whatsapp-mark" aria-hidden="true">↗</span>
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </article>
+        </li>
+      }
+    </ul>
+
+    <div class="showcase__footer" appReveal>
+      <a class="btn btn--outline" routerLink="/productos">
+        Ver todo el catálogo <span class="btn__icon" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

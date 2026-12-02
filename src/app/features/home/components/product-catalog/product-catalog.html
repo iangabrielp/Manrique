@@ -1,0 +1,140 @@
+﻿<section class="catalog-page" aria-labelledby="catalog-title">
+  <header class="catalog-hero">
+    <div class="catalog-hero__container container">
+      <div class="catalog-hero__copy">
+        <span class="catalog-hero__eyebrow">Catálogo</span>
+        <h1 class="catalog-hero__title" id="catalog-title">Nuestros productos</h1>
+        <p class="catalog-hero__lead">Explora nuestras categorías y consulta por el código de referencia que te interese. Nuestro equipo te orientará con gusto por WhatsApp.</p>
+      </div>
+      <div class="catalog-hero__visual" aria-hidden="true">
+        <div class="catalog-hero__frame">
+          <span class="catalog-hero__monogram">M</span>
+          <span class="catalog-hero__badge">Colección</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="catalog-main">
+    <div class="catalog-main__container container">
+      <aside class="catalog-filters" aria-label="Filtros del catálogo">
+        <div class="catalog-filters__panel">
+          <h2 class="catalog-filters__title">Categorías</h2>
+
+          <div class="catalog-filters__mobile">
+            <label class="catalog-filters__select-label" for="category-select">Selecciona una categoría</label>
+            <select id="category-select" class="catalog-filters__select" [value]="selectedCategory()" (change)="onCategorySelect($event)">
+              <option [value]="'todos'">Todos los productos ({{ totalCount }})</option>
+              @for (cat of categories; track cat.id) {
+                <option [value]="cat.id">{{ cat.label }} ({{ countFor(cat.id) }})</option>
+              }
+            </select>
+          </div>
+
+          <nav class="catalog-filters__nav" aria-label="Categorías">
+            <ul class="catalog-filters__list" role="list">
+              <li>
+                <button type="button" class="catalog-filters__item" [class.catalog-filters__item--active]="selectedCategory() === 'todos'" (click)="selectCategory('todos')">
+                  <span>Todos los productos</span>
+                  <span class="catalog-filters__count">{{ totalCount }}</span>
+                </button>
+              </li>
+              @for (cat of categories; track cat.id) {
+                <li>
+                  <button type="button" class="catalog-filters__item" [class.catalog-filters__item--active]="selectedCategory() === cat.id" (click)="selectCategory(cat.id)">
+                    <span>{{ cat.label }}</span>
+                    <span class="catalog-filters__count">{{ countFor(cat.id) }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </nav>
+
+          <p class="catalog-filters__note">Los códigos marcados como provisionales se reemplazarán con el inventario definitivo.</p>
+        </div>
+      </aside>
+
+      <section class="catalog-content" aria-label="Productos">
+        <div class="catalog-toolbar">
+          <div class="catalog-search">
+            <label class="catalog-search__label" for="product-search">Buscar por código</label>
+            <div class="catalog-search__field">
+              <input id="product-search" class="catalog-search__input" type="search" placeholder="Ej. AMC07-01" [value]="searchQuery()" (input)="onSearch($event)" autocomplete="off" />
+              @if (searchQuery()) {
+                <button type="button" class="catalog-search__clear" (click)="clearSearch()" aria-label="Limpiar búsqueda">×</button>
+              }
+            </div>
+          </div>
+          <p class="catalog-toolbar__meta" aria-live="polite">
+            @if (filteredProducts().length === 0) { 0 resultados }
+            @else { Mostrando {{ rangeStart() }}–{{ rangeEnd() }} de {{ filteredProducts().length }} }
+          </p>
+        </div>
+
+        @if (filteredProducts().length === 0) {
+          <div class="catalog-empty" role="status">
+            <p class="catalog-empty__title">No se encontraron productos</p>
+            <p class="catalog-empty__text">Intenta con otro código o selecciona “Todos los productos”.</p>
+          </div>
+        } @else {
+          <ul class="catalog-grid" role="list">
+            @for (product of pagedProducts(); track product.id) {
+              <li class="product-card">
+                <figure class="product-card__figure">
+                  <div class="product-card__media" [class.product-card__media--has-image]="hasRealImage(product)">
+                    @if (productImageSrc(product); as src) {
+                      <img
+                        class="product-card__image"
+                        [class.is-hidden]="failedImages().has(product.id)"
+                        [src]="src"
+                        [alt]="productImageAlt(product)"
+                        width="600"
+                        height="501"
+                        loading="lazy"
+                        decoding="async"
+                        (error)="onImageError(product.id)"
+                      />
+                    }
+                    @if (!hasRealImage(product)) {
+                      <span class="product-card__monogram" aria-hidden="true">{{ product.code.charAt(0) }}</span>
+                      <span class="product-card__placeholder">Imagen pendiente</span>
+                    }
+                  </div>
+                  <figcaption class="product-card__body">
+                    <span class="product-card__category">{{ categoryLabel(product.categoryId) }}</span>
+                    <h3 class="product-card__code">{{ product.code }}</h3>
+                    @if (product.provisionalCode) {
+                      <p class="product-card__provisional">C�digo provisional</p>
+                    }
+                    <a class="btn btn--outline btn--compact product-card__cta" [href]="whatsappUrl(product)" target="_blank" rel="noopener noreferrer">
+                      <span>Consultar por WhatsApp</span>
+                    </a>
+                  </figcaption>
+                </figure>
+              </li>
+            }
+          </ul>
+
+          @if (totalPages() > 1) {
+            <nav class="catalog-pagination" aria-label="Paginación de productos">
+              <button type="button" class="catalog-pagination__btn" (click)="prevPage()" [disabled]="currentPage() === 1" aria-label="Página anterior">←</button>
+              <ul class="catalog-pagination__list" role="list">
+                @for (p of pages(); track p) {
+                  <li>
+                    <button type="button" class="catalog-pagination__page" [class.catalog-pagination__page--active]="p === currentPage()" [attr.aria-current]="p === currentPage() ? 'page' : null" (click)="goToPage(p)">{{ p }}</button>
+                  </li>
+                }
+              </ul>
+              <button type="button" class="catalog-pagination__btn" (click)="nextPage()" [disabled]="currentPage() === totalPages()" aria-label="Página siguiente">→</button>
+            </nav>
+          }
+        }
+
+        <div class="catalog-cta">
+          <p class="catalog-cta__text">¿No encuentras lo que buscas o necesitas más información?</p>
+          <a class="btn btn--primary" [routerLink]="['/contacto']"><span>Consultar por WhatsApp</span><span class="btn__icon" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

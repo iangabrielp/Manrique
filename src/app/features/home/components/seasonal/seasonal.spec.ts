@@ -1,31 +1,30 @@
 import { TestBed } from '@angular/core/testing';
-import { SEASONAL_CATEGORIES } from './seasonal.data';
+import { provideRouter } from '@angular/router';
+import { SEASONAL_SECTIONS } from './seasonal.data';
 import { Seasonal } from './seasonal';
 
 describe('Seasonal', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Seasonal],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  it('should render the seasonal section with its categories and a real internal link', () => {
+  it('should render the seasonal sections and their internal navigation', () => {
     const fixture = TestBed.createComponent(Seasonal);
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const section = compiled.querySelector('#temporada');
-    const links = compiled.querySelectorAll<HTMLAnchorElement>('a');
+    const section = compiled.querySelector('.seasonal-page');
+    const links = compiled.querySelectorAll<HTMLAnchorElement>('.seasonal-nav__link');
 
     expect(section).not.toBeNull();
-    expect(section?.getAttribute('aria-labelledby')).toBe('seasonal-title');
-    expect(compiled.querySelector('#seasonal-title')?.textContent).toContain('Categorías');
-    expect(compiled.querySelector('.seasonal__feature-title')?.textContent).toContain('Carnaval');
-    expect(compiled.querySelectorAll('.seasonal__item')).toHaveLength(
-      SEASONAL_CATEGORIES.length - 1,
-    );
-    expect(links).toHaveLength(1);
-    expect(links[0].getAttribute('href')).toBe('#productos');
+    expect(section?.getAttribute('aria-labelledby')).toBe('seasonal-page-title');
+    expect(compiled.querySelector('#seasonal-page-title')?.textContent).toContain('Categorías');
+    expect(compiled.querySelectorAll('.seasonal-section')).toHaveLength(SEASONAL_SECTIONS.length);
+    expect(links).toHaveLength(SEASONAL_SECTIONS.length);
+    expect(links[0].getAttribute('href')).toBe('/temporada#carnaval');
   });
 
   it('should hide every image when it fails to load', () => {
@@ -33,14 +32,12 @@ describe('Seasonal', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const images = compiled.querySelectorAll<HTMLImageElement>(
-      '.seasonal__feature-image, .seasonal__item-image',
-    );
+    const images = compiled.querySelectorAll<HTMLImageElement>('.product-card__image');
 
     images.forEach((image) => image.dispatchEvent(new Event('error')));
     fixture.detectChanges();
 
-    expect(images).toHaveLength(SEASONAL_CATEGORIES.length);
+    expect(images).toHaveLength(SEASONAL_SECTIONS.reduce((total, section) => total + section.products.length, 0));
     images.forEach((image) => expect(image.classList.contains('is-hidden')).toBe(true));
   });
 });
